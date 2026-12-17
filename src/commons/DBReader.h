@@ -414,6 +414,10 @@ public:
         return dbtype | ((extended & 0x7FFE) << 16);
     }
 
+    static inline int clearExtendedDbtype(int dbtype, uint16_t extended) {
+        return dbtype & ~((extended & 0x7FFE) << 16);
+    }
+
     const char* getDbTypeName() const {
         return Parameters::getDbTypeName(dbtype);
     }

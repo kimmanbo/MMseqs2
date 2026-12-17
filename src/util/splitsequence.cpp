@@ -58,7 +58,12 @@ int splitsequence(int argc, const char **argv, const Command& command) {
         par.compressed = 0;
     }
 
-    DBWriter sequenceWriter(par.db2.c_str(), par.db2Index.c_str(), par.threads, par.compressed, reader.getDbtype());
+    // hard split writes decoded letters; soft split links the original (possibly GPU-encoded) data
+    int outputDbtype = reader.getDbtype();
+    if (par.sequenceSplitMode == Parameters::SEQUENCE_SPLIT_MODE_HARD) {
+        outputDbtype = DBReader<DBKeyType>::clearExtendedDbtype(outputDbtype, Parameters::DBTYPE_EXTENDED_GPU);
+    }
+    DBWriter sequenceWriter(par.db2.c_str(), par.db2Index.c_str(), par.threads, par.compressed, outputDbtype);
     sequenceWriter.open();
 
     DBWriter headerWriter(par.hdr2.c_str(), par.hdr2Index.c_str(), par.threads, false, Parameters::DBTYPE_GENERIC_DB);
