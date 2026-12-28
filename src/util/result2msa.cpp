@@ -174,6 +174,7 @@ int result2msa(int argc, const char **argv, const Command &command) {
         char dbKey[255];
         const char *entry[255];
         std::string accession;
+        std::string centerHeaderBuffer;
 
         std::vector<std::string> headers;
         headers.reserve(300);
@@ -217,6 +218,11 @@ int result2msa(int argc, const char **argv, const Command &command) {
 
             char *centerSequenceHeader = queryHeaderReader->getData(centerHeaderId, thread_idx);
             size_t centerHeaderLength = queryHeaderReader->getEntryLen(centerHeaderId) - 1;
+            if (sameDatabase && queryHeaderReader->usesDecodeBuffer()) {
+                // reading a target header would overwrite the center header
+                centerHeaderBuffer.assign(centerSequenceHeader, centerHeaderLength);
+                centerSequenceHeader = (char *) centerHeaderBuffer.c_str();
+            }
 
             if (par.msaFormatMode == Parameters::FORMAT_MSA_STOCKHOLM_FLAT) {
                 accession = Util::parseFastaHeader(centerSequenceHeader);

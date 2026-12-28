@@ -114,6 +114,7 @@ int clusthash(int argc, const char **argv, const Command &command) {
         std::string result;
         result.reserve(1024);
         char buffer[64];
+        std::string queryBuffer;
 
 #pragma omp for schedule(dynamic, 10)
         for (size_t hashId = 0; hashId < uniqHashes; ++hashId) {
@@ -142,6 +143,11 @@ int clusthash(int argc, const char **argv, const Command &command) {
                 result.append(1, '\n');
                 if (found[i] == true) {
                     goto outer;
+                }
+                if (reader.usesDecodeBuffer()) {
+                    // reading a target would overwrite the query
+                    queryBuffer.assign(querySeq, queryLength);
+                    querySeq = queryBuffer.c_str();
                 }
 
                 for (size_t j = 0; j < setIds.size(); j++) {
