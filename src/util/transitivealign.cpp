@@ -73,6 +73,7 @@ int transitivealign(int argc, const char **argv, const Command &command) {
             results.reserve(300);
             std::vector<Matcher::result_t> outputResults;
             outputResults.reserve(300);
+            std::string queryBuffer;
 
 #pragma omp for schedule(dynamic, 1)
             for (size_t id = start; id < (start + bucketSize); id++) {
@@ -107,6 +108,11 @@ int transitivealign(int argc, const char **argv, const Command &command) {
                             resultWriter.writeAdd(buffer, queryIdLen + len, thread_idx);
                         }
                         continue;
+                    }
+                    if (sequenceDbr.usesDecodeBuffer()) {
+                        // reading a target would overwrite the query
+                        queryBuffer.assign(querySeq, sequenceDbr.getSeqLen(queryId));
+                        querySeq = (char *) queryBuffer.c_str();
                     }
 
                     for (size_t entryIdx_j = 0; entryIdx_j < results.size(); entryIdx_j++) {

@@ -80,6 +80,8 @@ int proteinaln2nucl(int argc, const char **argv, const Command &command) {
         std::string newBacktrace;
         newBacktrace.reserve(1024);
 
+        std::string nuclQueryBuffer;
+
 #pragma omp for schedule(dynamic, 10)
         for (size_t i = 0; i < alnDbr.getSize(); i++) {
             progress.updateProgress();
@@ -94,6 +96,11 @@ int proteinaln2nucl(int argc, const char **argv, const Command &command) {
             }
             char *nuclQuerySeq = qdbr_nuc.getData(queryId, thread_idx);
             unsigned int nuclQuerySeqLen = qdbr_nuc.getSeqLen(queryId);
+            if (sameDB && qdbr_nuc.usesDecodeBuffer()) {
+                // reading a target would overwrite the query
+                nuclQueryBuffer.assign(nuclQuerySeq, nuclQuerySeqLen);
+                nuclQuerySeq = (char *) nuclQueryBuffer.c_str();
+            }
 
             bool qStartCodon = false;
             char *aaQuerySeq = qdbr_aa.getDataByDBKey(alnKey, thread_idx);

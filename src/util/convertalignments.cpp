@@ -342,6 +342,8 @@ int convertalignments(int argc, const char **argv, const Command &command) {
         std::string queryProfData;
         queryProfData.reserve(1024);
 
+        std::string querySeqBuffer;
+
         std::string queryHeaderBuffer;
         queryHeaderBuffer.reserve(1024);
 
@@ -371,6 +373,10 @@ int convertalignments(int argc, const char **argv, const Command &command) {
                 if (queryProfile) {
                     size_t queryEntryLen = qDbr.sequenceReader->getEntryLen(qId);
                     Sequence::extractProfileConsensus(querySeqData, queryEntryLen, *subMat, queryProfData);
+                } else if (sameDB && qDbr.sequenceReader->usesDecodeBuffer()) {
+                    // reading a target would overwrite the query
+                    querySeqBuffer.assign(querySeqData, querySeqLen);
+                    querySeqData = (char*) querySeqBuffer.c_str();
                 }
             }
 

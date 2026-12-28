@@ -547,6 +547,7 @@ int doAlign2clust(Parameters &par, DBWriter &resultWriter, DBReader<DBKeyType> &
         targetsWithDiagonal.reserve(1000);
 
         const bool includeAlignFiles = (alnWriter != nullptr);
+        std::string queryBuffer;
         std::string alnResultBuffer;
         // Staged member alignments; flushed only if the allpass-gate fully passes.
         std::string pendingMemberAln;
@@ -593,6 +594,11 @@ int doAlign2clust(Parameters &par, DBWriter &resultWriter, DBReader<DBKeyType> &
             size_t queryId = representativeId;
             char *querySequence = seqDbr->getData(queryId, threadIdx);
             size_t queryLength = seqDbr->getSeqLen(queryId);
+            if (seqDbr->usesDecodeBuffer()) {
+                // reading a target would overwrite the query
+                queryBuffer.assign(querySequence, queryLength);
+                querySequence = (char *) queryBuffer.c_str();
+            }
             query.mapSequence(queryId, queryKey, querySequence, queryLength);
             blockAligner.initQuery(&query);
             matcher.initQuery(&query);

@@ -496,6 +496,12 @@ public:
 
     static int isCompressed(int dbtype);
 
+    // true if getData() decodes into a per-thread buffer, so the returned pointer
+    // is only valid until the next getData() call of the same thread
+    bool usesDecodeBuffer() const {
+        return compression == COMPRESSED || padded;
+    }
+
     void setSequentialAdvice();
 
     void decomposeDomainByAminoAcid(size_t worldRank, size_t worldSize, size_t *startEntry, size_t *numEntries);
