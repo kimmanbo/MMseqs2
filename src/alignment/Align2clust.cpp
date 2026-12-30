@@ -594,7 +594,7 @@ int doAlign2clust(Parameters &par, DBWriter &resultWriter, DBReader<DBKeyType> &
             size_t queryId = representativeId;
             char *querySequence = seqDbr->getData(queryId, threadIdx);
             size_t queryLength = seqDbr->getSeqLen(queryId);
-            if (seqDbr->usesDecodeBuffer()) {
+            if (seqDbr->isDecodeBuffered()) {
                 // reading a target would overwrite the query
                 queryBuffer.assign(querySequence, queryLength);
                 querySequence = (char *) queryBuffer.c_str();

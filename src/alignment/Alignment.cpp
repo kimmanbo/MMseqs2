@@ -335,7 +335,7 @@ void Alignment::run(const std::string &outDB, const std::string &outDBIndex, con
                         queryToWrap = queryToWrap + queryToWrap;
                         querySeqData = (char*)(queryToWrap).c_str();
                         queryLen = origQueryLen*2;
-                    } else if (sameQTDB && qdbr->usesDecodeBuffer()) {
+                    } else if (sameQTDB && qdbr->isDecodeBuffered()) {
                         // reading a target would overwrite the query
                         queryBuffer.assign(querySeqData, queryLen);
                         querySeqData = (char*) queryBuffer.c_str();

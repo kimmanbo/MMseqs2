@@ -214,7 +214,7 @@ template <typename T> bool DBReader<T>::open(int accessType){
     // re-encoding assumes single-alphabet codes in 0..20 and must be skipped for that layout.
     packedAlphabet = (getExtendedDbtype(dbtype) & Parameters::DBTYPE_EXTENDED_AUX_SEQ) != 0;
 
-    if(usesDecodeBuffer()){
+    if(isDecodeBuffered()){
         compressedBufferSizes = new size_t[threads];
         compressedBuffers = new char*[threads];
         dstream = new ZSTD_DStream*[threads];

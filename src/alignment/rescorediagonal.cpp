@@ -199,7 +199,7 @@ int doRescorediagonal(Parameters &par,
                             queryRevSeq[(queryLen - 1) - pos] = subMat->num2aa[nuclMatrix->reverseResidue(res)];
                         }
                     }
-                    if (sameQTDB && qdbr->usesDecodeBuffer()) {
+                    if (sameQTDB && qdbr->isDecodeBuffered()) {
                         queryBuffer.clear();
                         queryBuffer.append(querySeq, queryLen);
                         querySeq = (char *) queryBuffer.c_str();

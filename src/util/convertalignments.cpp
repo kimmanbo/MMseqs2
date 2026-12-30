@@ -373,7 +373,7 @@ int convertalignments(int argc, const char **argv, const Command &command) {
                 if (queryProfile) {
                     size_t queryEntryLen = qDbr.sequenceReader->getEntryLen(qId);
                     Sequence::extractProfileConsensus(querySeqData, queryEntryLen, *subMat, queryProfData);
-                } else if (sameDB && qDbr.sequenceReader->usesDecodeBuffer()) {
+                } else if (sameDB && qDbr.sequenceReader->isDecodeBuffered()) {
                     // reading a target would overwrite the query
                     querySeqBuffer.assign(querySeqData, querySeqLen);
                     querySeqData = (char*) querySeqBuffer.c_str();

@@ -109,7 +109,7 @@ int transitivealign(int argc, const char **argv, const Command &command) {
                         }
                         continue;
                     }
-                    if (sequenceDbr.usesDecodeBuffer()) {
+                    if (sequenceDbr.isDecodeBuffered()) {
                         // reading a target would overwrite the query
                         queryBuffer.assign(querySeq, sequenceDbr.getSeqLen(queryId));
                         querySeq = (char *) queryBuffer.c_str();

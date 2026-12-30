@@ -96,7 +96,7 @@ int proteinaln2nucl(int argc, const char **argv, const Command &command) {
             }
             char *nuclQuerySeq = qdbr_nuc.getData(queryId, thread_idx);
             unsigned int nuclQuerySeqLen = qdbr_nuc.getSeqLen(queryId);
-            if (sameDB && qdbr_nuc.usesDecodeBuffer()) {
+            if (sameDB && qdbr_nuc.isDecodeBuffered()) {
                 // reading a target would overwrite the query
                 nuclQueryBuffer.assign(nuclQuerySeq, nuclQuerySeqLen);
                 nuclQuerySeq = (char *) nuclQueryBuffer.c_str();

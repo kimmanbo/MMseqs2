@@ -218,7 +218,7 @@ int result2msa(int argc, const char **argv, const Command &command) {
 
             char *centerSequenceHeader = queryHeaderReader->getData(centerHeaderId, thread_idx);
             size_t centerHeaderLength = queryHeaderReader->getEntryLen(centerHeaderId) - 1;
-            if (sameDatabase && queryHeaderReader->usesDecodeBuffer()) {
+            if (sameDatabase && queryHeaderReader->isDecodeBuffered()) {
                 // reading a target header would overwrite the center header
                 centerHeaderBuffer.assign(centerSequenceHeader, centerHeaderLength);
                 centerSequenceHeader = (char *) centerHeaderBuffer.c_str();

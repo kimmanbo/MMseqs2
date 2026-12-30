@@ -498,7 +498,7 @@ public:
 
     // true if getData() decodes into a per-thread buffer, so the returned pointer
     // is only valid until the next getData() call of the same thread
-    bool usesDecodeBuffer() const {
+    bool isDecodeBuffered() const {
         return compression == COMPRESSED || padded;
     }
 

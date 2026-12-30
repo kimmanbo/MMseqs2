@@ -144,7 +144,7 @@ int clusthash(int argc, const char **argv, const Command &command) {
                 if (found[i] == true) {
                     goto outer;
                 }
-                if (reader.usesDecodeBuffer()) {
+                if (reader.isDecodeBuffered()) {
                     // reading a target would overwrite the query
                     queryBuffer.assign(querySeq, queryLength);
                     querySeq = queryBuffer.c_str();
